@@ -62,6 +62,14 @@ nav,.actions{display:flex;justify-content:space-between;gap:6px;margin:14px 0}
 nav button,.actions button{flex:1}
 .money{display:flex;align-items:center;gap:7px;justify-content:center;font-weight:600;font-size:.97em;margin:7px 0;color:var(--gold)}
 .money .icon:nth-child(2){margin-left:14px}
+#panel[data-mode=lose]{max-width:370px;background:radial-gradient(ellipse at 50% -15%,#663144 0,#281d32 40%,#141424 76%)}
+#panel[data-mode=lose] strong{color:#ffac91}
+.lastHp{height:8px;margin:10px 12% 18px;background:#130e19;box-shadow:0 0 0 1px #95624e}
+.lastHp i{display:block;height:100%;background:linear-gradient(#ff9577,#d43346 44%,#972333)}
+.adGift{display:flex;gap:1.15em;align-items:center;justify-content:center;color:#efffff;background:linear-gradient(#1a777b,#12405a);box-shadow:inset 0 0 0 1px #73ddcd,inset 0 -4px #0b273a,0 2px #080b1a;text-shadow:0 1px 2px #092635}
+.adGift small{display:block;font-size:.92em;color:#a7ffeb;margin-top:.15em}
+.adBadge{display:inline-flex;align-items:center;gap:.25em;border:2px solid #ffe4a1;border-radius:5px;padding:.23em .3em;color:#ffe4a1;background:#102538;font:900 .95em/1 sans-serif}
+.adBadge:before{content:"";border-left:.56em solid;border-block:.36em solid transparent}
 .tree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:14px}
 .tree h3{display:flex;align-items:center;justify-content:center;gap:5px;font-size:1em}
 .tree button{width:100%;display:grid;align-items:center;min-height:8.1em;position:relative;gap:3px;margin-top:14px;font-size:.92em}
@@ -92,6 +100,7 @@ dialog[data-mode=pairs] section{gap:6px}
 
 #loading{display:none}
 .loading #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.43em;z-index:5;font:bold clamp(24px,6vmin,40px) serif;letter-spacing:.19em;color:#ffe0a1;background:radial-gradient(ellipse at center,#2a1c29,#080811 65%)}
+#loading strong{letter-spacing:.035em}
 #loading i{font-size:1.4em}
 #loading small{font:14px sans-serif;color:#e3af85;letter-spacing:.5em}
 .loading header,.loading footer{visibility:hidden}
@@ -105,14 +114,10 @@ body[data-page=battle] #hub{display:none}
 .panorama button{pointer-events:auto}
 .panorama .icon{display:inline-block;vertical-align:middle;font-size:1.35em}
 .skybar{position:absolute;top:max(2.1dvh,env(safe-area-inset-top));left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;z-index:5}
-.treasury{display:flex;gap:.65em}
-.badge,.gm,.marker,.smallAction{background:linear-gradient(#343148f5,#141427f5);font-weight:bold;text-shadow:0 2px 0 #181121;box-shadow:inset 0 0 0 2px #aa8559,inset 0 4px #66513e,0 3px 0 1px #0f0b16,0 0 0 2px #0e0a15;display:flex;align-items:center;justify-content:center}
+.treasury{margin-inline:auto;display:flex;gap:.65em}
+.badge,.marker,.smallAction{background:linear-gradient(#343148f5,#141427f5);font-weight:bold;text-shadow:0 2px 0 #181121;box-shadow:inset 0 0 0 2px #aa8559,inset 0 4px #66513e,0 3px 0 1px #0f0b16,0 0 0 2px #0e0a15;display:flex;align-items:center;justify-content:center}
 .badge{gap:.6em;min-width:4.85em;padding:.42em .79em;font-family:monospace;font-size:1.03em}
 .return{font-family:inherit}
-.gm{width:3.38em;min-height:2.58em;font:700 clamp(11px,3.04 * var(--unit),19px) monospace;letter-spacing:.055em;color:#ffdc94}
-body[data-gm="1"] .gm,body[data-gm="2"] .gm,body[data-gm="3"] .gm{background:#4b2c6d;color:#ffee9b;box-shadow:inset 0 0 0 2px #e4abff,0 3px 0 1px #090d17}
-#battleTools{display:grid;gap:1.15dvh}
-#battleTools .gm{min-height:2em;width:calc(10 * var(--unit))}
 .marker{position:absolute;transform:translate(-50%,-50%);font-size:1.03em;gap:.37em;padding:.35em .71em;white-space:nowrap;letter-spacing:.05em;z-index:2;background:linear-gradient(#332b39fa,#1a1527fa);box-shadow:inset 0 0 0 2px #bc985c,0 2px 0 2px #100c17,0 0 14px #050408ab}
 .marker:active:enabled{transform:translate(-50%,-47%)}
 .marker:before{content:'';position:absolute;left:-6%;right:-6%;bottom:0;height:290%}
@@ -160,10 +165,6 @@ dialog .track{margin-top:12px}
 .routeList section b{color:var(--gold);min-width:1.6em}
 .routeList section span:last-child{margin-left:auto}
 .routeList .here{border-color:#fbb354;background:#533540;color:#ffe7ac}
-.luck{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;padding:.82em 1em;gap:4px;text-align:left;background:#28253b;border:1px solid #423951;margin:8px 0}
-.luck b{grid-area:1/2/3/3}
-.luck span{font-size:.9em;color:#d5c9cd}
-.luck.picked{background:#503451;color:#ffd574;border-color:#ffcd7f}
 .newObstacle{margin:0 auto 12px;width:92px;height:92px;box-shadow:0 0 0 2px #a38452,0 0 36px #f28f393b;display:grid;place-items:center}
 .tactic{background:#242335;text-align:left;padding:.95em;box-shadow:inset 3px 0 #edb865}
 .tactic b{color:var(--gold)}
@@ -176,7 +177,7 @@ dialog .track{margin-top:12px}
 .tree button:before{height:9px;top:-9px}
 [data-mode=talents] nav{margin:8px 0}
 [data-mode=talents] h3{margin:6px 0 0}
-@media(max-height:590px){.panorama{font-size:max(9px,2.28dvh)}.routeInfo{gap:1.1dvh;bottom:2.4dvh}.gm{font-size:2.3dvh}.track span{max-height:4.3dvh}.marchBtn small{margin-bottom:.39em}}
+@media(max-height:590px){.panorama{font-size:max(9px,2.28dvh)}.routeInfo{gap:1.1dvh;bottom:2.4dvh}.track span{max-height:4.3dvh}.marchBtn small{margin-bottom:.39em}}
 @media(prefers-reduced-motion:reduce){.stars{display:none}}
 
 /* Chapter portrait and battle controls */
@@ -199,13 +200,12 @@ header{width:min(100vw,65dvh);padding-inline:2.6%;padding-inline:calc(2.8 * var(
 #stage{display:block;margin-bottom:.28em;color:#eed0a2;font-weight:700;font-size:clamp(11px,2.75 * var(--unit),16px)}
 h1{font-size:clamp(14px,3.75 * var(--unit),23px)}
 #tip{top:34%}
-footer{padding-inline:calc(3 * var(--unit));width:min(100vw,65dvh)}
-footer #pauseButton,footer #gmButton,footer #bookButton{margin:0;width:calc(11.5 * var(--unit));height:calc(11.5 * var(--unit));border-radius:24%;box-shadow:inset 0 0 0 2px #907155,0 2px 0 2px #110c18;background:linear-gradient(#3a3544,#141626);display:grid;place-items:center}
-footer #gmButton{font-size:calc(3 * var(--unit))}
+footer{padding-inline:calc(6 * var(--unit));width:min(100vw,65dvh)}
+footer #pauseButton,footer #bookButton{margin:0;width:calc(11.5 * var(--unit));height:calc(11.5 * var(--unit));border-radius:24%;box-shadow:inset 0 0 0 2px #907155,0 2px 0 2px #110c18;background:linear-gradient(#3a3544,#141626);display:grid;place-items:center}
 footer #bookButton{font-size:calc(7 * var(--unit))}
 footer .spell{border-radius:25%;background:radial-gradient(ellipse at bottom,#226e93,#101d38 78%)}
-footer .spell:nth-of-type(3){background:radial-gradient(ellipse at bottom,#9a3821,#2c1121 78%)}
-footer .spell:nth-of-type(4){background:radial-gradient(ellipse at bottom,#633cb4,#1a102c 78%)}
+footer .spell:nth-of-type(2){background:radial-gradient(ellipse at bottom,#9a3821,#2c1121 78%)}
+footer .spell:nth-of-type(3){background:radial-gradient(ellipse at bottom,#633cb4,#1a102c 78%)}
 .track span{max-width:9.5%}
 @media(prefers-reduced-motion:reduce){#portrait,.portraitFrame:before{animation:none}}
 
@@ -225,7 +225,7 @@ footer .spell:nth-of-type(4){background:radial-gradient(ellipse at bottom,#633cb
 @media(prefers-reduced-motion:reduce){.deployed .portraitFrame:after{animation:none}}
 
 footer .spell{width:calc(12 * var(--unit));font-size:calc(8 * var(--unit))}
-footer .spell:nth-of-type(5){background:radial-gradient(ellipse at bottom,#992750,#271026 78%)}
+footer .spell:nth-of-type(4){background:radial-gradient(ellipse at bottom,#992750,#271026 78%)}
 footer .spell.sealed{filter:grayscale(1) brightness(.66);opacity:.8}
 footer .spell.sealed b{font-size:.36em;color:white}
 .treasury{gap:.48em}
@@ -254,10 +254,10 @@ body[data-page=dungeon] .panorama{touch-action:none}
 .mapRail i{position:absolute;width:100%;height:59%;background:#e6bd74;border-radius:6px;box-shadow:0 0 6px #ed8b4277}
 .routeInfo{z-index:4}
 
-.locate{margin-left:auto;margin-right:.75em;font-size:.87em}
+.locate{margin-left:auto;font-size:.87em}
 .homeLoot{pointer-events:none}
 
-footer .spell:nth-of-type(5){background:radial-gradient(circle at 58% 44%,#ff81ff 0,#951fd1 30%,#421865 60%,#180c2c 85%)}
+footer .spell:nth-of-type(4){background:radial-gradient(circle at 58% 44%,#ff81ff 0,#951fd1 30%,#421865 60%,#180c2c 85%)}
 footer .morph{transform:scale(1.12);filter:drop-shadow(0 2px 1px #270836)}
 footer .spell:not(.sealed) .morph{animation:starlight 2.7s ease-in-out infinite alternate}
 @keyframes starlight{to{filter:drop-shadow(0 0 3px #ffed93) brightness(1.17)}}
