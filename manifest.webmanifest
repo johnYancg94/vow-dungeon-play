@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "圣痕之誓 · 百层远征",
+  "short_name": "圣痕之誓",
+  "lang": "zh-CN",
+  "description": "奇幻地牢三消。合成圣物，连锁突围，征服百层地牢。",
+  "start_url": "./",
+  "scope": "./",
+  "orientation": "portrait",
+  "display": "standalone",
+  "theme_color": "#0d0c19",
+  "background_color": "#0d0c19",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
