@@ -2,7 +2,7 @@
 // session closes, so a deployment never refreshes an active battle.
 const root=self.registration.scope;
 const prefix='vow:'+root+':';
-const revision=prefix+'d2144d6b716531';
+const revision=prefix+'3a43788ab81899';
 const files=["apple-touch-icon.png","icon-192.png","icon-512.png","maskable.png","manifest.webmanifest","game.js","style.css","index.html","three-license.txt"].map(file=>new URL(file,root).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(revision);
