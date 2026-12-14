@@ -10,18 +10,18 @@
 <meta name="apple-mobile-web-app-title" content="Dungeon Pop!">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="合成圣物，连锁突围，挑战百层地牢。">
-<link rel="manifest" href="./manifest.webmanifest?v=1c35c75e09424e">
+<meta name="description" content="合成圣物，连锁突围，挑战二十章远征。">
+<link rel="manifest" href="./manifest.webmanifest?v=5fe5e93f66c8aa">
 <link rel="icon" href="./icon-192.png?v=ce92911b7b6380">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=ce92911b7b6380">
 <title>Dungeon Pop!</title>
-<link rel="stylesheet" href="./style.css?v=4b687d69b69947ca9901393a0040">
+<link rel="stylesheet" href="./style.css?v=73680538514d68beefedab961c63">
 </head>
 <body class="loading" data-page="town">
 <div id="hub"></div>
-<div id="loading" role="status"><i data-icon="skull"></i><strong>Dungeon Pop!</strong><small>百 层 远 征</small></div>
+<div id="loading" role="status"><i data-icon="skull"></i><strong>Dungeon Pop!</strong><small>地 牢 大 冒 险</small></div>
 <main id="world">
- <canvas id="pieces" aria-label="消除棋盘，滑动交换，轻触施放圣物" tabindex="0"></canvas><canvas id="fx"></canvas>
+ <canvas id="pieces" aria-label="消除棋盘，滑动交换，点击释放圣物" tabindex="0"></canvas><canvas id="fx"></canvas>
 </main>
 <header>
  <button id="mapButton" data-open="map" title="本章进度与敌人"><div class="portraitFrame"><img id="portrait"><i class="keep" data-icon="castle"></i></div><span id="badgeText"></span></button>
@@ -33,15 +33,16 @@
  <div id="moves">剩余步数<b id="count"></b><div id="marchDots"></div></div>
 </header>
 <div id="tip" role="status"></div>
+<div id="unlockTip" role="status" aria-live="polite"></div>
 <footer>
  <button class="spell"><i data-icon="bolt"></i><b></b></button>
  <button class="spell"><i data-icon="fire"></i><b></b></button>
  <button class="spell"><i data-icon="vortex"></i><b></b></button>
  <button class="spell"><i data-icon="morph"></i><b></b></button>
- <button data-open="boons" id="bookButton" aria-label="祝福与圣物图鉴"><i data-icon="book"></i><b id="boons"></b></button>
- <button id="pauseButton" data-open="pause" aria-label="暂停和帮助"><i data-icon="pause"></i></button>
+ <button data-open="boons" id="bookButton" aria-label="强化与玩法图鉴"><i data-icon="book"></i><b id="boons"></b></button>
+ <button id="pauseButton" data-open="pause" aria-label="暂停与帮助"><i data-icon="pause"></i></button>
 </footer>
 <dialog id="panel" aria-labelledby="dialogTitle"></dialog>
-<script src="./game.js?v=4b687d69b69947ca9901393a0040"></script>
+<script src="./game.js?v=73680538514d68beefedab961c63"></script>
 </body>
 </html>
