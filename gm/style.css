@@ -44,6 +44,10 @@ footer button b{position:absolute;right:-.36em;bottom:-.3em;font:bold .43em mono
 #count{display:block;font:bold calc(8 * var(--unit))/.95 Georgia,serif;letter-spacing:0;color:#ffdb83;margin-bottom:.13em}
 #tip{z-index:3;position:absolute;left:50%;top:var(--cue-y,34%);translate:0 -50%;transform:translate(-50%,-4px);padding:.12em 1.55em;text-align:center;font-weight:bold;font-size:clamp(13px,3.2 * var(--unit),19px);line-height:1.4;color:#ffe5a8;opacity:0;transition:opacity .11s,transform .16s;pointer-events:none;white-space:nowrap;background:linear-gradient(90deg,transparent,#0b0914ed 12% 88%,transparent)}
 #tip.show{opacity:1;transform:translate(-50%,0)}
+#audioHint{position:absolute;z-index:3;left:50%;top:var(--cue-y,34%);transform:translate(-50%,-50%);padding:.25em 1em;font-size:clamp(12px,3.2 * var(--unit),17px);font-weight:bold;color:#ffdf9d;background:#191624ee;border:1px solid #b6844d;border-radius:5px;box-shadow:0 2px 0 1px #0e0b16}
+#audioHint:active{transform:translate(-50%,calc(-50% + 1px))}
+#audioHint:before{content:"";position:absolute;inset:-7px -5px}
+body:not([data-page=battle]) #audioHint,.loading #audioHint,.march~#audioHint,#tip.show~#audioHint{display:none}
 .march~header,.march~footer{opacity:0}
 .march~#tip{top:58%;translate:none;padding-block:.36em;line-height:1.55;font-size:clamp(15px,4.9 * var(--unit),23px);letter-spacing:.17em}
 
