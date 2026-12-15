@@ -2,7 +2,7 @@
 // session closes, so a deployment never refreshes an active battle.
 const root=self.registration.scope;
 const prefix='vow:'+root+':';
-const revision=prefix+'1a0c26fe4a53ee';
+const revision=prefix+'35b9e0f24b36d2';
 // Static hosts can redirect index.html to ./. A redirected Response cannot
 // satisfy a navigation through respondWith. Cache the canonical route once.
 const names=["apple-touch-icon.png","icon-192.png","icon-512.png","maskable.png","manifest.webmanifest","game.js","style.css","index.html","gm.html","three-license.txt"];
