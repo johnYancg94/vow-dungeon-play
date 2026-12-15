@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+
+<meta name="theme-color" content="#0d0c19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dungeon Pop! GM">
+<meta name="game-version" content="0.3.1">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="合成圣物，连锁突围，挑战 30 章远征。">
+<link rel="manifest" href="./manifest.webmanifest?v=f3604b1b903eb0">
+<link rel="icon" href="./icon-192.png?v=ce92911b7b6380">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=ce92911b7b6380">
+<title>Dungeon Pop!</title>
+<link rel="stylesheet" href="./style.css?v=753eb226ae9f78a6830efc0637e0">
+</head>
+<body class="loading" data-page="town">
+<div id="hub"></div>
+<div id="loading" role="status"><i data-icon="skull"></i><strong>Dungeon Pop!</strong><small>地 牢 大 冒 险</small><span id="loadingVersion"></span></div>
+<main id="world">
+ <canvas id="pieces" aria-label="消除棋盘，滑动交换，点击释放圣物" tabindex="0"></canvas><canvas id="fx"></canvas>
+</main>
+<div id="edgeWarning" aria-hidden="true"></div>
+<div id="strikes" aria-hidden="true"></div>
+<div id="streak" aria-hidden="true"><span></span><strong></strong></div>
+<aside id="herald" role="status" aria-live="polite" hidden>
+ <div class="sealPortrait"><img alt=""></div>
+ <div class="crest" aria-hidden="true">
+  <svg viewBox="0 0 200 42" fill="none">
+   <defs><path id="pinion" d="M83 15L1 3L18 14L49 18L24 19L38 26L67 26L48 30L62 34L85 29Z" fill="currentColor" stroke="#421921" stroke-width="2"/>
+   <path id="filigree" d="M83 21L19 9M79 24L43 22M81 27L62 31" stroke="#884532" stroke-width="2"/></defs>
+   <use href="#pinion"/><use href="#filigree"/>
+   <g transform="translate(200 0) scale(-1 1)"><use href="#pinion"/><use href="#filigree"/></g>
+   <path fill="#46101d" stroke="#f3c06a" stroke-width="2" d="M79 8L92 11L100 1L108 11L121 8L116 30L100 41L84 30Z"/>
+  </svg><i data-icon="skull"></i>
+ </div>
+ <div class="standard"><small></small><strong></strong></div>
+ <span></span>
+</aside>
+<header>
+ <button id="mapButton" data-open="map" title="本章进度与敌人"><div class="portraitFrame"><img id="portrait"></div><span id="badgeText"></span></button>
+ <div class="enemy">
+  <span id="stage"></span><h1><span id="bossName"></span></h1>
+  <div class="hp"><div id="hurt"></div><div id="blood"></div><strong id="points"></strong></div>
+  <span id="omen"></span>
+ </div>
+ <div id="moves">剩余步数<b id="count"></b><div id="marchDots"></div></div>
+</header>
+<div id="tip" role="status"></div>
+<div id="unlockTip" role="status" aria-live="polite"></div>
+<footer>
+ <button class="spell"><i data-icon="bolt"></i><b></b></button>
+ <button class="spell"><i data-icon="fire"></i><b></b></button>
+ <button class="spell"><i data-icon="vortex"></i><b></b></button>
+ <button class="spell"><i data-icon="morph"></i><b></b></button>
+ <button data-open="boons" id="bookButton" aria-label="强化与玩法图鉴"><i data-icon="book"></i><b id="boons"></b></button>
+ <button id="pauseButton" data-open="pause" aria-label="暂停与帮助"><i data-icon="pause"></i></button>
+</footer>
+<dialog id="panel" aria-labelledby="dialogTitle"></dialog>
+<script src="./game.js?v=753eb226ae9f78a6830efc0637e0"></script>
+</body>
+</html>

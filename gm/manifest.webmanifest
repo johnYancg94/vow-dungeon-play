@@ -1,0 +1,37 @@
+{
+  "id": "./",
+  "name": "Dungeon Pop! GM",
+  "short_name": "Dungeon Pop! GM",
+  "lang": "zh-CN",
+  "description": "奇幻地牢三消。合成圣物，连锁突围，征服 30 章远征。",
+  "start_url": "./",
+  "scope": "./",
+  "orientation": "portrait",
+  "display": "standalone",
+  "theme_color": "#0d0c19",
+  "background_color": "#0d0c19",
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png?v=ce92911b7b6380",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png?v=ce92911b7b6380",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./maskable.png?v=ce92911b7b6380",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
