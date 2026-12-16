@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="zh-CN">
+<html data-build="b8c7f94c84df4c" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="game-version" content="0.4.1">
 
 <meta name="theme-color" content="#0d0c19">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Dungeon Pop! GM">
-<meta name="game-version" content="0.3.2">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="合成圣物，连锁突围，挑战 30 章远征。">
@@ -16,11 +16,39 @@
 <link rel="icon" href="./icon-192.png?v=ce92911b7b6380">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=ce92911b7b6380">
 <title>Dungeon Pop!</title>
-<link rel="stylesheet" href="./style.css?v=75b30c3459fd4bf86f58009688df">
+
+<style>*{box-sizing:border-box}body{margin:0;background:#080812}.loading>*:not(#loading){visibility:hidden}#loading [hidden]{display:none}/* Boot screen. These rules are also inlined in the web entry before the game is fetched. */
+#loading{display:none}
+.loading #loading{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.43em;color:#ffe0a1;background:radial-gradient(ellipse at center,#2a1c29,#080811 65%);font:bold clamp(24px,6vmin,40px)/1.2 Georgia,"Times New Roman",serif;text-align:center}
+#loading [hidden]{display:none}
+#loadEmblem,#loadEmblem svg{display:block;width:1.45em;height:1.45em}
+#loading strong{letter-spacing:.035em}
+#loading small{font:14px/1.5 "Microsoft YaHei",sans-serif;color:#e3af85;letter-spacing:.48em;padding-left:.48em}
+.bootMeter{width:min(61vw,270px);margin-top:17px}
+#loadTrack{height:4px;border-radius:2px;overflow:hidden;background:#493441}
+#loadFill{width:100%;height:100%;background:#f3c27c;transform:scaleX(0);transform-origin:left}
+.bootInfo,.bootMeta{display:flex;align-items:center;justify-content:space-between;gap:10px;font:400 12px/1.5 system-ui,sans-serif;letter-spacing:.025em;font-variant-numeric:tabular-nums}
+.bootInfo{margin-top:9px;color:#d7b99f}
+#loadPercent{color:#ffe0a1;font-weight:500}
+.bootMeta{position:absolute;bottom:max(5dvh,calc(env(safe-area-inset-bottom) + 8px));color:#c6ac91}
+#loadRetry{margin:14px auto 0;min-height:40px;padding:5px 20px;font:600 14px system-ui,sans-serif;color:#ffdead;background:#3a2830;border:1px solid #926c4f;border-radius:8px}
+@media(max-height:420px){.loading #loading{font-size:22px;gap:7px}.bootMeter{margin-top:6px}.bootMeta{bottom:3dvh}}
+</style>
+<link rel="stylesheet" id="gameStyle">
 </head>
 <body class="loading" data-page="town">
 <div id="hub"></div>
-<div id="loading" role="status"><i data-icon="skull"></i><strong>Dungeon Pop!</strong><small>地 牢 大 冒 险</small><span id="loadingVersion"></span></div>
+<div id="loading" role="status">
+ <i id="loadEmblem" data-icon="skull" aria-hidden="true"><svg class="icon" shape-rendering="crispEdges" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3583f" d="M1 3h14v7h-2v2h-2v3H5v-3H3v-2H1z"/><path fill="#edd09d" d="M3 3h2V2h6v1h2v7h-2v3H5v-3H3z"/><path fill="#ffedc8" d="M3 5V3h2V2h6v1H6v2z"/><path fill="#4b2225" d="M4 6h3v3H4zM9 6h3v3H9zM7 10h2v2H7z"/></svg></i>
+ <strong>Dungeon Pop!</strong>
+ <small>地牢大冒险</small>
+ <div class="bootMeter">
+  <div id="loadTrack" role="progressbar" aria-label="游戏加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="loadFill"></div></div>
+  <div class="bootInfo"><span id="loadPhase">准备远征</span><b id="loadPercent">0%</b></div>
+  <button type="button" id="loadRetry" hidden>重新加载</button>
+ </div>
+ <div class="bootMeta"><span id="loadingChannel">GM 试玩</span><span id="loadingVersion">v0.4.1</span></div>
+</div>
 <main id="world">
  <canvas id="pieces" aria-label="消除棋盘，滑动交换，点击释放圣物" tabindex="0"></canvas><canvas id="fx"></canvas>
 </main>
@@ -48,8 +76,9 @@
   <div class="hp"><div id="hurt"></div><div id="blood"></div><strong id="points"></strong></div>
   <span id="omen"></span>
  </div>
- <div id="moves">剩余步数<b id="count"></b><div id="marchDots"></div></div>
+ <div id="moves"><span id="moveLabel">剩余步数</span><b id="count"></b><div id="marchDots"></div></div>
 </header>
+<canvas id="missFx" aria-hidden="true"></canvas>
 <div id="tip" role="status"></div>
 <button id="audioHint" type="button" hidden>轻点开启声音</button>
 <div id="unlockTip" role="status" aria-live="polite"></div>
@@ -62,6 +91,64 @@
  <button id="pauseButton" data-open="pause" aria-label="暂停与帮助"><i data-icon="pause"></i></button>
 </footer>
 <dialog id="panel" aria-labelledby="dialogTitle"></dialog>
-<script src="./game.js?v=75b30c3459fd4bf86f58009688df"></script>
+<script data-src="./game.77f5e053dd536f.js" data-style="./style.94708c49656a42.css" data-bytes="3881844" data-sha="77f5e053dd536f9437b3b2a0fb9279fd26cc6bc43a1150055b58a1b8ac087802">// This small loader lives in the HTML. Show the installed version before
+// downloading the engine. Count decompressed bytes (not gzip Content-Length).
+(()=>{
+ const el=id=>document.getElementById(id);
+ const config=document.currentScript.dataset;
+ const progress=(value,label)=>{
+   el('loadPhase').textContent=label;
+   el('loadTrack').setAttribute('aria-valuenow',value);
+   el('loadFill').style.transform='scaleX('+value/100+')';
+   el('loadPercent').textContent=value+'%';
+ };
+ const retry=()=>{
+   el('loadPhase').textContent='资源未加载完成，请检查网络';
+   el('loadRetry').hidden=false;
+   el('loadRetry').onclick=()=>location.reload();
+ };
+ async function download(){
+   const response=await fetch(config.src,{credentials:'same-origin'});
+   if(!response.ok)throw Error('Game HTTP '+response.status);
+   const expected=Number(config.bytes),chunks=[];
+   let loaded=0,shown=0;
+   if(response.body?.getReader){
+     const reader=response.body.getReader();
+     for(;;){
+       const {done,value}=await reader.read();
+       if(done)break;
+       chunks.push(value);loaded+=value.byteLength;
+       const n=Math.min(68,Math.floor(68*loaded/expected));
+       if(n>shown){progress(n,'加载游戏资源');shown=n}
+     }
+   }else chunks.push(await response.arrayBuffer());
+   const file=new Blob(chunks,{type:'text/javascript'});
+   if(file.size!==expected)throw Error('Incomplete game bundle');
+   progress(69,'校验游戏资源');
+   if(crypto.subtle){
+     const bytes=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+     const hash=Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('');
+     if(hash!==config.sha)throw Error('Game integrity mismatch');
+   }
+   return file;
+ }
+ async function start(){
+   progress(0,'加载游戏资源');
+   const css=el('gameStyle');
+   const style=css.sheet?Promise.resolve():new Promise((ok,fail)=>{
+     css.onload=ok;css.onerror=fail;
+     css.href=config.style;
+   });
+   const [file]=await Promise.all([download(),style]);
+   progress(72,'唤醒地牢');
+   const script=document.createElement('script'),url=URL.createObjectURL(file);
+   script.src=url;
+   script.onload=()=>URL.revokeObjectURL(url);
+   script.onerror=()=>{URL.revokeObjectURL(url);retry()};
+   document.body.append(script);
+ }
+ start().catch(err=>{console.error(err);retry()});
+})();
+</script>
 </body>
 </html>
