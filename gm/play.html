@@ -1,9 +1,9 @@
 <!doctype html>
-<html data-build="e152413ab8adf3" lang="zh-CN">
+<html data-build="8b1e87f265d8cc" lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="game-version" content="0.5.0">
+<meta name="game-version" content="0.6.0">
 
 <meta name="theme-color" content="#0d0c19">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,6 +37,7 @@
 <link rel="stylesheet" id="gameStyle">
 </head>
 <body class="loading" data-page="town">
+<div id="safeInsets" aria-hidden="true"></div>
 <div id="hub"></div>
 <div id="loading" role="status">
  <i id="loadEmblem" data-icon="skull" aria-hidden="true"><svg class="icon" shape-rendering="crispEdges" viewBox="0 0 16 16" aria-hidden="true"><path fill="#a3583f" d="M1 3h14v7h-2v2h-2v3H5v-3H3v-2H1z"/><path fill="#edd09d" d="M3 3h2V2h6v1h2v7h-2v3H5v-3H3z"/><path fill="#ffedc8" d="M3 5V3h2V2h6v1H6v2z"/><path fill="#4b2225" d="M4 6h3v3H4zM9 6h3v3H9zM7 10h2v2H7z"/></svg></i>
@@ -47,7 +48,7 @@
   <div class="bootInfo"><span id="loadPhase">准备远征</span><b id="loadPercent">0%</b></div>
   <button type="button" id="loadRetry" hidden>重新加载</button>
  </div>
- <div class="bootMeta"><span id="loadingChannel">GM 试玩</span><span id="loadingVersion">v0.5.0</span></div>
+ <div class="bootMeta"><span id="loadingChannel">GM 试玩</span><span id="loadingVersion">v0.6.0</span></div>
 </div>
 <main id="world">
  <canvas id="pieces" aria-label="消除棋盘，滑动交换，点击释放圣物" tabindex="0"></canvas><canvas id="fx"></canvas>
@@ -91,7 +92,7 @@
  <button id="pauseButton" data-open="pause" aria-label="暂停与帮助"><i data-icon="pause"></i></button>
 </footer>
 <dialog id="panel" aria-labelledby="dialogTitle"></dialog>
-<script data-src="./game.4cac325ec56ce6.js" data-style="./style.6c9285fddfe315.css" data-bytes="3936775" data-sha="4cac325ec56ce6e52f524b95c33227d34c8c184a53a546e96c269cbbb2c66e86">// This small loader lives in the HTML. Show the installed version before
+<script data-src="./game.88741de16ee95d.js" data-style="./style.dafec46a5c5e05.css" data-bytes="3991432" data-sha="88741de16ee95de08f485f3147b082f51d8c0e061546ec14d48083c9c504aa52">// This small loader lives in the HTML. Show the installed version before
 // downloading the engine. Count decompressed bytes (not gzip Content-Length).
 (()=>{
  const el=id=>document.getElementById(id);
